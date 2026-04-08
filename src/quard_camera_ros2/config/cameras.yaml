@@ -1,0 +1,154 @@
+# =============================================================================
+# quard_camera_ros2 — Camera Configuration
+# =============================================================================
+#
+# ★ 重要：sensor_mode / trig_pin / trig_mode 必须与 quick_bring_up_auto.sh 一致
+#
+# 参考 quick_bring_up_auto.sh 的相机型号对照表：
+#
+#   YUV_CAM_TYPE  对应相机型号                  sensor_mode  trig_pin     trig_mode
+#   ------------  ---------------------------  -----------  -----------  ---------
+#   0 / 1 / 2 / 4  SG2/SG3-xxx 系列（多数型号） 0            0xffff0007   (无)
+#   3 / 5 / 6      SG3S-xxx / SG5-xxx 系列     1            0xffff0007   (无)
+#   7              DMSBBFAN                    2            0xffff0008   1
+#   8 / 10         SG8-xxx 系列（4 路）         3            0xffff0007   (无)
+#   9 / 11         SG8S-xxx 系列（6 路）        3            0xffff0008   (无)
+#   12             OMSBDAAN-AB                 5            0xffff0007   3
+#   13             OMSBDAAN-AA                 4            0xffff0007   3
+#   14             SG8-OX08BC                  6            0xffff0007   (无)
+#
+# 本机使用 YUV_CAM_TYPE=1（SG2 系列）：
+#   sensor_mode=0, trig_pin=0xffff0007
+#
+# ★ 警告：trig_pin 设为错误值（如 0）会破坏相机寄存器，导致所有程序都获得绿色画面！
+#         需要重新运行 quick_bring_up_auto.sh 才能恢复。
+#
+# =============================================================================
+# 字段说明：
+#   id             - 相机编号（0~7），对应 /dev/videoN
+#   device         - v4l2 设备路径
+#   sensor_mode    - 传给 v4l2-ctl 的 sensor_mode（null 则跳过 v4l2-ctl 初始化）
+#   trig_pin       - 传给 v4l2-ctl 的 trig_pin（必须为十六进制字符串 "0xffff0007"）
+#   trig_mode      - 传给 v4l2-ctl 的 trig_mode（仅部分型号需要，null 则不设置）
+#   frame_id       - 图像消息的 frame_id（TF 坐标系名称）
+#   topic          - 发布的 ROS2 话题名（默认 /camN/image_raw）
+#   pixel_format   - 相机原始输出格式（v4l2-ctl --list-formats-ext 查询）
+#                    本机为 UYVY；支持：UYVY / YUYV / NV12 / NV21 / I420 等
+#   width / height - 分辨率（null 使用驱动默认）
+#   fps            - 帧率（null 使用驱动默认，最大 30fps）
+#   gst_pipeline   - 完全自定义 GStreamer pipeline（留空则自动生成）
+#   enabled        - true 启动该相机，false 跳过
+# =============================================================================
+
+cameras:
+  - id: 0
+    device: "/dev/video0"
+    sensor_mode: 0
+    trig_pin: "0xffff0007"  # ★ 必须为字符串格式，与 quick_bring_up_auto.sh YUV_CAM_TYPE=1 一致
+    trig_mode: ~            # YUV_CAM_TYPE=1 不需要 trig_mode
+    frame_id: "cam0"
+    topic: "/cam0/image_raw"
+    pixel_format: "UYVY"
+    width: 1920
+    height: 1080
+    fps: 30
+    gst_pipeline: ""
+    enabled: true
+
+  - id: 1
+    device: "/dev/video1"
+    sensor_mode: 0
+    trig_pin: "0xffff0007"
+    trig_mode: ~
+    frame_id: "cam1"
+    topic: "/cam1/image_raw"
+    pixel_format: "UYVY"
+    width: 1920
+    height: 1080
+    fps: 30
+    gst_pipeline: ""
+    enabled: true
+
+  - id: 2
+    device: "/dev/video2"
+    sensor_mode: 0
+    trig_pin: "0xffff0007"
+    trig_mode: ~
+    frame_id: "cam2"
+    topic: "/cam2/image_raw"
+    pixel_format: "UYVY"
+    width: 1920
+    height: 1080
+    fps: 30
+    gst_pipeline: ""
+    enabled: false
+
+  - id: 3
+    device: "/dev/video3"
+    sensor_mode: 0
+    trig_pin: "0xffff0007"
+    trig_mode: ~
+    frame_id: "cam3"
+    topic: "/cam3/image_raw"
+    pixel_format: "UYVY"
+    width: 1920
+    height: 1080
+    fps: 30
+    gst_pipeline: ""
+    enabled: false
+
+  - id: 4
+    device: "/dev/video4"
+    sensor_mode: 0
+    trig_pin: "0xffff0007"
+    trig_mode: ~
+    frame_id: "cam4"
+    topic: "/cam4/image_raw"
+    pixel_format: "UYVY"
+    width: 1920
+    height: 1080
+    fps: 30
+    gst_pipeline: ""
+    enabled: false
+
+  - id: 5
+    device: "/dev/video5"
+    sensor_mode: 0
+    trig_pin: "0xffff0007"
+    trig_mode: ~
+    frame_id: "cam5"
+    topic: "/cam5/image_raw"
+    pixel_format: "UYVY"
+    width: 1920
+    height: 1080
+    fps: 30
+    gst_pipeline: ""
+    enabled: false
+
+  - id: 6
+    device: "/dev/video6"
+    sensor_mode: 0
+    trig_pin: "0xffff0007"
+    trig_mode: ~
+    frame_id: "cam6"
+    topic: "/cam6/image_raw"
+    pixel_format: "UYVY"
+    width: 1920
+    height: 1080
+    fps: 30
+    gst_pipeline: ""
+    enabled: false
+
+  - id: 7
+    device: "/dev/video7"
+    sensor_mode: 0
+    trig_pin: "0xffff0007"
+    trig_mode: ~
+    frame_id: "cam7"
+    topic: "/cam7/image_raw"
+    pixel_format: "UYVY"
+    width: 1920
+    height: 1080
+    fps: 30
+    gst_pipeline: ""
+    enabled: false
